@@ -29,6 +29,10 @@
                     <div class="flex flex-wrap gap-2">
                         <a href="{{ route('admin.elections.show', $election) }}" class="btn-secondary">Manage ballot</a>
 
+                        @if (in_array($election->status->value, ['open', 'closed', 'published']))
+                            <a href="{{ route('admin.tally', $election) }}" class="btn-secondary">Live tally</a>
+                        @endif
+
                         @can('update', $election)
                             <button type="button" wire:click="edit({{ $election->id }})" class="btn-secondary">Edit</button>
                         @endcan

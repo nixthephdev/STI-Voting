@@ -35,5 +35,14 @@ Route::middleware(['auth', 'account'])->group(function () {
         Route::get('students', Admin\Students\Index::class)->name('students.index');
         Route::get('students/template.csv', [ExportController::class, 'studentTemplate'])->name('students.template');
         Route::get('students/credentials/{token}', [ExportController::class, 'credentials'])->name('students.credentials');
+
+        Route::get('tally/{election?}', Admin\Tally::class)->name('tally');
+
+        Route::get('reports', Admin\Reports::class)->name('reports');
+        Route::get('reports/{election}/results.pdf', [ExportController::class, 'resultsPdf'])->name('reports.results-pdf');
+        Route::get('reports/{election}/turnout.csv', [ExportController::class, 'turnoutCsv'])->name('reports.turnout-csv');
+        Route::get('audit-log', Admin\AuditLogs::class)->name('audit');
+
+        Route::get('settings', Admin\Settings::class)->name('settings');
     });
 });

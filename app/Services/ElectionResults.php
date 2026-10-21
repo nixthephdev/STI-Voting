@@ -67,4 +67,33 @@ class ElectionResults
             'turnout' => $eligible ? round($voters / $eligible * 100, 1) : 0.0,
         ];
     }
+
+    /**
+     * Turnout of active students grouped by course and/or year level. Counts only, never choices.
+     *
+     * @param  list<'course'|'year_level'>  $groups
+     * @return Collection<int, object{course?: string, year_level?: int, registered: int, voted: int, turnout: float}>
+     */
+    public function turnoutBy(Election $election, array $groups): Collection
+    {
+        $columns = array_map(fn ($c) => "users.{$c}", $groups);
+
+        return User::students()
+            ->where('users.is_active', true)
+            ->leftJoin('election_voters', fn ($j) => $j->on('election_voters.user_id', '=', 'users.id')->where('election_voters.election_id', $election->id))
+            ->select($columns)
+            ->selectRaw('COUNT(users.id) as registered, COUNT(election_voters.id) as voted')
+            ->groupBy($columns)
+            ->orderBy($columns[0])
+            ->when(count($columns) > 1, fn ($q) => $q->orderBy($columns[1]))
+            ->toBase()
+            ->get()
+            ->map(function ($row) {
+                $row->registered = (int) $row->registered;
+                $row->voted = (int) $row->voted;
+                $row->turnout = $row->registered ? round($row->voted / $row->registered * 100, 1) : 0.0;
+
+                return $row;
+            });
+    }
 }

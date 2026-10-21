@@ -14,15 +14,28 @@ class StoreUploadedImage
     public const RULES = ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'];
 
     /**
-     * Crops to a square, resizes and re-encodes to WebP on the public disk.
+     * Photos: cropped to a $size square, saved as WebP.
      * Re-encoding also strips anything smuggled inside the original file.
      */
     public function handle(UploadedFile $file, string $directory, int $size = 400, ?string $replace = null): string
     {
         $image = (new ImageManager(new Driver))->read($file->getRealPath())->cover($size, $size);
 
-        $path = $directory.'/'.Str::uuid().'.webp';
-        Storage::disk('public')->put($path, (string) $image->toWebp(85));
+        return $this->put((string) $image->toWebp(85), $directory, 'webp', $replace);
+    }
+
+    /** Logos: aspect ratio kept, saved as PNG so DomPDF can embed it too. */
+    public function logo(UploadedFile $file, string $directory, ?string $replace = null): string
+    {
+        $image = (new ImageManager(new Driver))->read($file->getRealPath())->scaleDown(600, 600);
+
+        return $this->put((string) $image->toPng(), $directory, 'png', $replace);
+    }
+
+    private function put(string $contents, string $directory, string $extension, ?string $replace): string
+    {
+        $path = $directory.'/'.Str::uuid().'.'.$extension;
+        Storage::disk('public')->put($path, $contents);
 
         if ($replace) {
             Storage::disk('public')->delete($replace);

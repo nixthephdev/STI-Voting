@@ -58,7 +58,7 @@ it('does not let a student vote twice (simulated race: two submissions from two 
     expect($student->hasVotedIn($election))->toBeFalse();
     $tabA = fn () => cast($student, $election, validSelections($president, $senators));
     $tabB = fn () => cast($student, $election, [
-        $president->id => [$president->candidates()->latest('id')->first()->id],
+        $president->id => [$president->candidates->last()->id],
         $senators->id => [],
     ]);
 
