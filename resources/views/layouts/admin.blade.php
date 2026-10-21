@@ -21,7 +21,7 @@
         <button type="button" @click="nav = true" class="rounded p-1 hover:bg-white/10" aria-label="Open menu">
             <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
-        <span class="text-sm font-semibold">COMELEC Admin</span>
+        <span class="text-sm font-semibold">Admin Panel</span>
         <span class="w-8"></span>
     </header>
 
@@ -32,7 +32,7 @@
         <div class="flex items-center gap-3 border-b border-white/10 px-5 py-4">
             <span class="rounded-lg bg-white p-1.5"><x-logo class="h-8 w-auto text-base" /></span>
             <div class="leading-tight">
-                <p class="text-sm font-bold text-white">COMELEC</p>
+                <p class="text-sm font-bold text-white">Admin Panel</p>
                 <p class="text-xs text-blue-300">{{ \App\Support\Settings::get('campus') }}</p>
             </div>
         </div>

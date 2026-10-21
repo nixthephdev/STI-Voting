@@ -39,7 +39,7 @@ class LoginForm extends Form
         $user = Auth::getLastAttempted();
 
         if (! $user->is_active) {
-            throw ValidationException::withMessages(['form.login' => 'Your account has been deactivated. Please contact COMELEC.']);
+            throw ValidationException::withMessages(['form.login' => 'Your account has been deactivated. Please contact the election administrator.']);
         }
 
         RateLimiter::clear($this->throttleKey());

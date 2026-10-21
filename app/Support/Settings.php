@@ -14,7 +14,7 @@ class Settings
 
     private const DEFAULTS = [
         'school_name' => 'STI College',
-        'campus' => 'STI College Bacoor',
+        'campus' => 'STI College Legazpi',
         'logo_path' => null,
     ];
 

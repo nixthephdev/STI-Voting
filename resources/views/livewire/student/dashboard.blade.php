@@ -37,7 +37,7 @@
                             </div>
 
                             @if ($voted)
-                                <p class="text-sm text-gray-600">Thank you for voting! Results will be posted after COMELEC publishes them.</p>
+                                <p class="text-sm text-gray-600">Thank you for voting! Results will be posted once they are published.</p>
                             @elseif ($election->isVotingOpen())
                                 <a href="{{ route('ballot', $election) }}" class="btn-accent w-full py-3 text-base sm:w-auto">Vote now &rarr;</a>
                             @endif

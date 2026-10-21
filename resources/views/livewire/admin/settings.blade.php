@@ -9,7 +9,7 @@
         </div>
         <div>
             <label class="label" for="campus">Campus</label>
-            <input wire:model="campus" id="campus" class="input" placeholder="STI College Bacoor">
+            <input wire:model="campus" id="campus" class="input" placeholder="STI College Legazpi">
             @error('campus') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
         </div>
 

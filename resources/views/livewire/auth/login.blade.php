@@ -25,5 +25,5 @@
         </button>
     </form>
 
-    <p class="mt-6 text-center text-xs text-gray-500">Forgot your password? Visit the COMELEC desk to have it reset.</p>
+    <p class="mt-6 text-center text-xs text-gray-500">Forgot your password? Ask the election administrator to reset it.</p>
 </div>

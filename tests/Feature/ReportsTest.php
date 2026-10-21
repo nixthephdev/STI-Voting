@@ -91,12 +91,12 @@ it('saves branding settings and a logo override', function () {
 
     Livewire::actingAs($this->admin)->test(Settings::class)
         ->set('school_name', 'STI College')
-        ->set('campus', 'STI College Bacoor')
+        ->set('campus', 'STI College Legazpi')
         ->set('logo', UploadedFile::fake()->image('logo.png', 800, 300))
         ->call('save')
         ->assertHasNoErrors();
 
-    expect(SiteSettings::get('campus'))->toBe('STI College Bacoor');
+    expect(SiteSettings::get('campus'))->toBe('STI College Legazpi');
     Storage::disk('public')->assertExists(SiteSettings::get('logo_path'));
     expect(SiteSettings::logoUrl())->toContain('branding/');
 });

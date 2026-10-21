@@ -28,7 +28,7 @@
     </style>
 </head>
 <body>
-    <div class="footer">Generated {{ now()->format('F j, Y g:i A') }} · {{ $settings['campus'] }} Commission on Elections · Ballots are anonymous.</div>
+    <div class="footer">Generated {{ now()->format('F j, Y g:i A') }} · {{ $settings['campus'] }} SSG Elections · Ballots are anonymous.</div>
 
     <table class="header">
         <tr>
@@ -41,7 +41,7 @@
             </td>
             <td>
                 <div class="school">{{ $settings['school_name'] }}</div>
-                <div class="muted">{{ $settings['campus'] }} · Commission on Elections</div>
+                <div class="muted">{{ $settings['campus'] }} · SSG Elections</div>
             </td>
             <td style="text-align: right;" class="muted">OFFICIAL RESULTS</td>
         </tr>
@@ -66,7 +66,7 @@
 
     @foreach ($positions as $result)
         <div class="avoid-break">
-            <h2>{{ $result['position']->name }} @if ($result['tie']) (TIE: for resolution by COMELEC) @endif</h2>
+            <h2>{{ $result['position']->name }} @if ($result['tie']) (TIE: for resolution by the election committee) @endif</h2>
             <table class="results">
                 <tr><th>Candidate</th><th>Partylist</th><th class="num">Votes</th><th class="num">%</th><th></th></tr>
                 @foreach ($result['rows'] as $row)
@@ -87,7 +87,7 @@
 
     <table class="signatures avoid-break">
         <tr>
-            <td><div class="line">COMELEC Chairperson</div><div class="muted">Signature over printed name</div></td>
+            <td><div class="line">Election Committee Chairperson</div><div class="muted">Signature over printed name</div></td>
             <td><div class="line">SSG Adviser</div><div class="muted">Signature over printed name</div></td>
         </tr>
     </table>

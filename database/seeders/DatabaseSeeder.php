@@ -26,7 +26,7 @@ class DatabaseSeeder extends Seeder
     {
         User::factory()->admin()->create([
             'student_id' => 'ADMIN-0001',
-            'name' => 'COMELEC Administrator',
+            'name' => 'Election Administrator',
             'email' => 'admin@sti.edu',
         ]);
 

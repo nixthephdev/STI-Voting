@@ -11,7 +11,7 @@
 
             <div class="relative">
                 <div class="inline-flex rounded-xl bg-white p-3 shadow-lg">
-                    <x-logo class="h-12 w-auto" />
+                    <x-logo class="h-16 w-auto sm:h-20" />
                 </div>
                 <h1 class="mt-6 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
                     STI Online<br class="hidden lg:block"> <span class="text-sti-yellow">Voting System</span>
@@ -31,7 +31,7 @@
                 <div class="card p-6 sm:p-8">
                     {{ $slot }}
                 </div>
-                <p class="mt-6 text-center text-xs text-gray-500">&copy; {{ date('Y') }} {{ \App\Support\Settings::get('school_name') }} · Commission on Elections</p>
+                <p class="mt-6 text-center text-xs text-gray-500">&copy; {{ date('Y') }} {{ \App\Support\Settings::get('school_name') }} · SSG Elections</p>
             </div>
         </main>
     </div>

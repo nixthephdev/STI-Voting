@@ -1,5 +1,5 @@
 <div wire:poll.15s>
-    <x-page-header title="Dashboard" :subtitle="\App\Support\Settings::get('campus').' · Commission on Elections'">
+    <x-page-header title="Dashboard" :subtitle="\App\Support\Settings::get('campus').' · SSG Elections'">
         @if ($elections->isNotEmpty())
             <select wire:model.live="electionId" class="input w-auto" aria-label="Election">
                 @foreach ($elections as $e)

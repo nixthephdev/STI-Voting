@@ -47,7 +47,7 @@ shows a text fallback ("STI College"). Admins can also upload an override under 
 
 | Role | Login | Password |
 |---|---|---|
-| Admin (COMELEC) | `admin@sti.edu` | `password` |
+| Admin | `admin@sti.edu` | `password` |
 | Student (has not voted yet) | `02000123456` … `02000123465` | `password` |
 | Students | `02000123456` … `02000123755` (300 total) | `password` |
 

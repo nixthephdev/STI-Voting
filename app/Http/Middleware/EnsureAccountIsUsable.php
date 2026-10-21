@@ -21,7 +21,7 @@ class EnsureAccountIsUsable
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
-            return redirect()->route('login')->withErrors(['form.login' => 'Your account has been deactivated. Please contact COMELEC.']);
+            return redirect()->route('login')->withErrors(['form.login' => 'Your account has been deactivated. Please contact the election administrator.']);
         }
 
         if ($user && $user->must_change_password && ! $request->routeIs('password.change', 'logout')) {
