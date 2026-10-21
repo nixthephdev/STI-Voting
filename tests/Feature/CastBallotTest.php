@@ -1,11 +1,10 @@
 <?php
 
 use App\Actions\CastBallot;
+use App\Models\AuditLog;
 use App\Models\Ballot;
 use App\Models\BallotVote;
-use App\Models\Candidate;
 use App\Models\ElectionVoter;
-use App\Models\Position;
 use App\Models\User;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\UniqueConstraintViolationException;
@@ -184,6 +183,6 @@ it('stores ballots with no reference to the user', function () {
         ->and(json_encode($ballot->fresh()->load('votes')))->not->toContain((string) $student->student_id);
 
     // The audit log says THAT they voted, never for whom.
-    $log = \App\Models\AuditLog::where('action', 'ballot.cast')->sole();
+    $log = AuditLog::where('action', 'ballot.cast')->sole();
     expect($log->meta)->toBeNull();
 });

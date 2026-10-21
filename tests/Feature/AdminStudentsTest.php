@@ -1,5 +1,6 @@
 <?php
 
+use App\Actions\CastBallot;
 use App\Livewire\Admin\Students\Index;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
@@ -80,7 +81,7 @@ it('filters by voted / not voted', function () {
     [$election, $president, $senators] = electionWithBallot();
     $voter = User::factory()->create(['name' => 'Aaron Voter']);
     User::factory()->create(['name' => 'Zed Nonvoter']);
-    app(App\Actions\CastBallot::class)->handle($voter, $election, validSelections($president, $senators));
+    app(CastBallot::class)->handle($voter, $election, validSelections($president, $senators));
 
     Livewire::actingAs($this->admin)->test(Index::class)
         ->set('electionId', $election->id)

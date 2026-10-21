@@ -15,7 +15,7 @@
                     <span class="block font-semibold">{{ auth()->user()->name }}</span>
                     <span class="block text-xs text-blue-200">{{ auth()->user()->student_id }}</span>
                 </span>
-                <form method="POST" action="{{ route('logout') }}">
+                <form method="POST" action="{{ route('logout') }}" id="logout-form">
                     @csrf
                     <button type="submit" class="rounded-lg border border-white/30 px-3 py-1.5 text-xs font-semibold hover:bg-white/10">Log out</button>
                 </form>

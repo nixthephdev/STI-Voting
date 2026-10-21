@@ -6,7 +6,7 @@
 <body class="min-h-screen bg-gray-100 font-sans text-gray-900 antialiased">
     <div class="flex min-h-screen flex-col lg:flex-row">
         <section class="relative flex flex-col justify-center overflow-hidden bg-sti-blue px-6 py-10 text-white lg:w-1/2 lg:px-16">
-            <div class="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-sti-yellow/20"></div>
+            <div class="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/10"></div>
             <div class="absolute -bottom-32 -left-16 h-80 w-80 rounded-full bg-sti-navy/40"></div>
 
             <div class="relative">

@@ -26,7 +26,7 @@
         <button type="submit" class="btn-accent w-full py-3 text-base">Save new password</button>
     </form>
 
-    <form method="POST" action="{{ route('logout') }}" class="mt-4 text-center">
+    <form method="POST" action="{{ route('logout') }}" id="logout-form" class="mt-4 text-center">
         @csrf
         <button type="submit" class="text-xs font-semibold text-gray-500 hover:text-sti-blue">Log out</button>
     </form>

@@ -30,7 +30,7 @@
                         <div class="flex items-center gap-3">
                             <x-avatar :candidate="$row['candidate']" size="h-10 w-10" />
                             <div class="min-w-0 flex-1">
-                                <p class="flex items-center gap-2 truncate font-semibold">
+                                <p class="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-semibold">
                                     {{ $row['candidate']->name }}
                                     @if ($row['winner'])
                                         <span class="badge bg-sti-yellow text-sti-navy">★ Winner</span>

@@ -61,7 +61,7 @@
                                 @if ($student->has_voted)
                                     <span class="badge bg-green-100 text-green-800">Voted</span>
                                 @else
-                                    <span class="badge bg-gray-100 text-gray-600">Not yet</span>
+                                    <span class="badge whitespace-nowrap bg-gray-100 text-gray-600">Not yet</span>
                                 @endif
                             </td>
                             <td class="hidden px-4 py-3 sm:table-cell">
@@ -74,7 +74,7 @@
                                     <span class="badge bg-sti-yellow/30 text-sti-navy">Temp password</span>
                                 @endif
                             </td>
-                            <td class="whitespace-nowrap px-4 py-3 text-right">
+                            <td class="px-4 py-3 text-right"><div class="flex flex-col items-end gap-1.5 sm:flex-row sm:justify-end">
                                 <x-confirm action="toggleActive({{ $student->id }})" :variant="$student->is_active ? 'danger' : 'primary'" class="px-2.5 py-1 text-xs"
                                            :title="($student->is_active ? 'Deactivate ' : 'Activate ').$student->name.'?'"
                                            :message="$student->is_active ? 'They will be logged out and cannot vote.' : 'They will be able to log in and vote again.'"
@@ -82,7 +82,7 @@
                                 <x-confirm action="resetPassword({{ $student->id }})" variant="secondary" class="px-2.5 py-1 text-xs"
                                            title="Reset password for {{ $student->name }}?" message="A new temporary password will be shown once. They must change it at next login."
                                            confirm="Reset password">Reset password</x-confirm>
-                            </td>
+                            </div></td>
                         </tr>
                     @empty
                         <tr><td colspan="5" class="px-4 py-10 text-center text-gray-500">No students match these filters.</td></tr>

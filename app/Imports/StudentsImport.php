@@ -10,6 +10,4 @@ use PhpOffice\PhpSpreadsheet\Cell\StringValueBinder;
 /**
  * Reads every cell as a string so Student IDs keep their leading zeros (02000123456).
  */
-class StudentsImport extends StringValueBinder implements Import, WithCustomValueBinder, WithHeadingRow
-{
-}
+class StudentsImport extends StringValueBinder implements Import, WithCustomValueBinder, WithHeadingRow {}

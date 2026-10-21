@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\BallotVote;
 use App\Models\Election;
+use App\Models\Position;
 use App\Models\User;
 use Illuminate\Support\Collection;
 
@@ -15,7 +16,7 @@ class ElectionResults
 {
     /**
      * @return array{
-     *   positions: Collection<int, array{position: \App\Models\Position, rows: Collection, abstain: int, tie: bool}>,
+     *   positions: Collection<int, array{position: Position, rows: Collection, abstain: int, tie: bool}>,
      *   ballots: int, voters: int, eligible: int, turnout: float
      * }
      */

@@ -9,9 +9,7 @@ use Maatwebsite\Excel\Concerns\WithStrictNullComparison;
 /** Strict null comparison so a 0 count is written as 0, not an empty cell. */
 class ArrayExport implements FromArray, WithHeadings, WithStrictNullComparison
 {
-    public function __construct(private array $headings, private array $rows)
-    {
-    }
+    public function __construct(private array $headings, private array $rows) {}
 
     public function headings(): array
     {

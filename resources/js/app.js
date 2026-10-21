@@ -3,6 +3,19 @@ import Chart from 'chart.js/auto';
 
 window.Chart = Chart;
 
+// Log out after SESSION_LIFETIME minutes without keyboard/mouse/touch input.
+// Fires one minute early so the CSRF token is still valid when the form posts.
+const idleMinutes = Number(document.querySelector('meta[name="idle-timeout-minutes"]')?.content);
+if (idleMinutes) {
+    let timer;
+    const reset = () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => document.getElementById('logout-form')?.submit(), Math.max(1, idleMinutes - 1) * 60_000);
+    };
+    ['pointerdown', 'keydown', 'touchstart', 'scroll', 'mousemove'].forEach((e) => window.addEventListener(e, reset, { passive: true }));
+    reset();
+}
+
 // Countdown to an ISO timestamp: <span x-data="countdown('2026-01-01T00:00:00+08:00')" x-text="label"></span>
 document.addEventListener('alpine:init', () => {
     window.Alpine.data('countdown', (target) => ({

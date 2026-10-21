@@ -54,7 +54,7 @@
         <div class="border-t border-white/10 p-4 text-sm">
             <p class="font-semibold text-white">{{ auth()->user()->name }}</p>
             <p class="truncate text-xs text-blue-300">{{ auth()->user()->email ?? auth()->user()->student_id }}</p>
-            <form method="POST" action="{{ route('logout') }}" class="mt-3">
+            <form method="POST" action="{{ route('logout') }}" id="logout-form" class="mt-3">
                 @csrf
                 <button type="submit" class="w-full rounded-lg border border-white/20 px-3 py-1.5 text-xs font-semibold hover:bg-white/10">Log out</button>
             </form>

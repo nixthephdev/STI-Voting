@@ -1,5 +1,6 @@
 <?php
 
+use App\Actions\CastBallot;
 use App\Livewire\Student\Ballot as BallotPage;
 use App\Livewire\Student\Dashboard;
 use App\Models\Ballot;
@@ -16,7 +17,7 @@ it('shows open elections with a vote button, then a Voted badge', function () {
     $this->actingAs($this->student)->get(route('dashboard'))
         ->assertOk()->assertSee($this->election->title)->assertSee('Vote now');
 
-    app(App\Actions\CastBallot::class)->handle($this->student, $this->election, validSelections($this->president, $this->senators));
+    app(CastBallot::class)->handle($this->student, $this->election, validSelections($this->president, $this->senators));
 
     $this->actingAs($this->student)->get(route('dashboard'))
         ->assertSee('Voted')->assertDontSee('Vote now');
@@ -71,7 +72,7 @@ it('ignores a double-click on submit', function () {
 });
 
 it('redirects to the dashboard if the student already voted', function () {
-    app(App\Actions\CastBallot::class)->handle($this->student, $this->election, validSelections($this->president, $this->senators));
+    app(CastBallot::class)->handle($this->student, $this->election, validSelections($this->president, $this->senators));
 
     $this->actingAs($this->student)->get(route('ballot', $this->election))->assertRedirect(route('dashboard'));
 });
@@ -106,7 +107,7 @@ it('rejects a submit if the election closed after review', function () {
 
 it('hides results from students until published', function (string $state, int $status) {
     [$election, $president, $senators] = electionWithBallot('open');
-    app(App\Actions\CastBallot::class)->handle(User::factory()->create(), $election, validSelections($president, $senators));
+    app(CastBallot::class)->handle(User::factory()->create(), $election, validSelections($president, $senators));
     $election->update(['status' => $state]);
 
     $this->actingAs($this->student)->get(route('results', $election))->assertStatus($status);
@@ -118,7 +119,7 @@ it('hides results from students until published', function (string $state, int $
 
 it('shows vote counts once published', function () {
     $voter = User::factory()->create();
-    app(App\Actions\CastBallot::class)->handle($voter, $this->election, validSelections($this->president, $this->senators));
+    app(CastBallot::class)->handle($voter, $this->election, validSelections($this->president, $this->senators));
     $this->election->update(['status' => 'published', 'results_published_at' => now()]);
 
     $winner = $this->president->candidates()->first();
@@ -127,7 +128,7 @@ it('shows vote counts once published', function () {
 });
 
 it('never puts vote totals in student-facing pages before publishing', function () {
-    app(App\Actions\CastBallot::class)->handle(User::factory()->create(), $this->election, validSelections($this->president, $this->senators));
+    app(CastBallot::class)->handle(User::factory()->create(), $this->election, validSelections($this->president, $this->senators));
 
     foreach ([route('dashboard'), route('ballot', $this->election)] as $url) {
         $html = $this->actingAs($this->student)->get($url)->getContent();
@@ -136,7 +137,7 @@ it('never puts vote totals in student-facing pages before publishing', function 
 });
 
 it('verifies a receipt code without revealing choices', function () {
-    $ballot = app(App\Actions\CastBallot::class)->handle($this->student, $this->election, validSelections($this->president, $this->senators));
+    $ballot = app(CastBallot::class)->handle($this->student, $this->election, validSelections($this->president, $this->senators));
     $candidateName = $this->president->candidates()->first()->name;
 
     Livewire::actingAs($this->student)->test(Dashboard::class)
