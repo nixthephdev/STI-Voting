@@ -33,5 +33,7 @@
 
         {{ $slot }}
     </main>
+
+    @include('partials.toast')
 </body>
 </html>

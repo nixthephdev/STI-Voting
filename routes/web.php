@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\ExportController;
 use App\Livewire\Actions\Logout;
 use App\Livewire\Admin;
 use App\Livewire\Auth\ChangePassword;
@@ -22,5 +23,12 @@ Route::middleware(['auth', 'account'])->group(function () {
 
     Route::middleware('can:admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/', Admin\Dashboard::class)->name('dashboard');
+
+        Route::get('elections', Admin\Elections\Index::class)->name('elections.index');
+        Route::get('elections/{election}', Admin\Elections\Show::class)->name('elections.show');
+
+        Route::get('students', Admin\Students\Index::class)->name('students.index');
+        Route::get('students/template.csv', [ExportController::class, 'studentTemplate'])->name('students.template');
+        Route::get('students/credentials/{token}', [ExportController::class, 'credentials'])->name('students.credentials');
     });
 });

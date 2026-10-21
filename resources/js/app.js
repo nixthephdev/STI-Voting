@@ -28,6 +28,40 @@ document.addEventListener('alpine:init', () => {
         },
     }));
 
+    // Native drag-to-reorder of direct children marked [data-sort-id]:
+    // <ul x-data="sortable(ids => $wire.reorder(ids))"><li draggable="true" data-sort-id="1">…
+    window.Alpine.data('sortable', (onSorted) => ({
+        init() {
+            let dragged = null;
+            const item = (e) => {
+                const el = e.target.closest('[data-sort-id]');
+                return el && el.parentElement === this.$el ? el : null;
+            };
+
+            this.$el.addEventListener('dragstart', (e) => {
+                dragged = item(e);
+                if (!dragged) return;
+                e.stopPropagation();
+                e.dataTransfer.effectAllowed = 'move';
+                dragged.classList.add('opacity-40');
+            });
+            this.$el.addEventListener('dragover', (e) => {
+                const over = dragged && item(e);
+                if (!over) return;
+                e.preventDefault();
+                if (over === dragged) return;
+                const r = over.getBoundingClientRect();
+                this.$el.insertBefore(dragged, e.clientY - r.top > r.height / 2 ? over.nextSibling : over);
+            });
+            this.$el.addEventListener('dragend', () => {
+                if (!dragged) return;
+                dragged.classList.remove('opacity-40');
+                dragged = null;
+                onSorted([...this.$el.children].map((el) => el.dataset.sortId).filter(Boolean));
+            });
+        },
+    }));
+
     // Bar/doughnut chart from server data: x-data="chart('bar', labels, values, 'Votes')"
     window.Alpine.data('chart', (type, labels, values, label = '') => ({
         instance: null,

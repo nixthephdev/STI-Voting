@@ -7,6 +7,8 @@
     @php
         $links = [
             ['admin.dashboard', 'admin.dashboard', 'Dashboard', 'M3 12l9-9 9 9M5 10v10h14V10'],
+            ['admin.elections.index', 'admin.elections.*', 'Elections', 'M9 12l2 2 4-4M7 3h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2z'],
+            ['admin.students.index', 'admin.students.*', 'Students', 'M17 20h5v-2a4 4 0 00-5-3.9M9 20H2v-2a4 4 0 015-3.9m5-2.1a4 4 0 100-8 4 4 0 000 8z'],
         ];
     @endphp
 
@@ -65,5 +67,7 @@
 
         {{ $slot }}
     </main>
+
+    @include('partials.toast')
 </body>
 </html>

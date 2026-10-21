@@ -22,6 +22,11 @@ class ElectionFactory extends Factory
         ];
     }
 
+    public function draft(): static
+    {
+        return $this->state(fn () => ['status' => ElectionStatus::Draft]);
+    }
+
     public function scheduled(): static
     {
         return $this->state(fn () => ['status' => ElectionStatus::Scheduled]);
