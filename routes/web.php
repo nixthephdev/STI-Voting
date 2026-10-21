@@ -19,7 +19,12 @@ Route::middleware(['auth', 'account'])->group(function () {
 
     Route::middleware('can:student')->group(function () {
         Route::get('dashboard', Student\Dashboard::class)->name('dashboard');
+        Route::get('elections/{election}/vote', Student\Ballot::class)->name('ballot');
     });
+
+    Route::get('elections/{election}/results', Student\Results::class)
+        ->middleware('can:viewResults,election')
+        ->name('results');
 
     Route::middleware('can:admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/', Admin\Dashboard::class)->name('dashboard');

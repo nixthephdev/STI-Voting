@@ -28,6 +28,55 @@ document.addEventListener('alpine:init', () => {
         },
     }));
 
+    // Ballot selections. positions: [{id, max, abstain}], initial: {positionId: [candidateIds]} ([] = abstain)
+    window.Alpine.data('ballot', (positions, initial) => ({
+        picks: {},
+        abstained: {},
+        init() {
+            positions.forEach((p) => {
+                const prior = initial[p.id];
+                this.picks[p.id] = Array.isArray(prior) ? prior.map(Number) : [];
+                this.abstained[p.id] = Array.isArray(prior) && prior.length === 0;
+            });
+        },
+        has(pos, id) {
+            return this.picks[pos].includes(id);
+        },
+        full(pos, max) {
+            return this.picks[pos].length >= max;
+        },
+        pick(pos, id, max) {
+            this.abstained[pos] = false;
+            if (max === 1) {
+                this.picks[pos] = [id];
+            } else if (this.has(pos, id)) {
+                this.picks[pos] = this.picks[pos].filter((c) => c !== id);
+            } else if (!this.full(pos, max)) {
+                this.picks[pos] = [...this.picks[pos], id];
+            }
+        },
+        abstain(pos) {
+            this.picks[pos] = [];
+            this.abstained[pos] = true;
+        },
+        done(pos) {
+            return this.picks[pos].length > 0 || this.abstained[pos];
+        },
+        get doneCount() {
+            return positions.filter((p) => this.done(p.id)).length;
+        },
+        get total() {
+            return positions.length;
+        },
+        payload() {
+            const out = {};
+            positions.forEach((p) => {
+                if (this.done(p.id)) out[p.id] = this.abstained[p.id] ? [] : this.picks[p.id];
+            });
+            return out;
+        },
+    }));
+
     // Native drag-to-reorder of direct children marked [data-sort-id]:
     // <ul x-data="sortable(ids => $wire.reorder(ids))"><li draggable="true" data-sort-id="1">…
     window.Alpine.data('sortable', (onSorted) => ({
