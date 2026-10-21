@@ -1,0 +1,61 @@
+import './bootstrap';
+import Chart from 'chart.js/auto';
+
+window.Chart = Chart;
+
+// Countdown to an ISO timestamp: <span x-data="countdown('2026-01-01T00:00:00+08:00')" x-text="label"></span>
+document.addEventListener('alpine:init', () => {
+    window.Alpine.data('countdown', (target) => ({
+        label: '',
+        timer: null,
+        init() {
+            this.tick();
+            this.timer = setInterval(() => this.tick(), 1000);
+        },
+        destroy() {
+            clearInterval(this.timer);
+        },
+        tick() {
+            let s = Math.max(0, Math.floor((new Date(target) - new Date()) / 1000));
+            if (s === 0) {
+                this.label = 'Closed';
+                return;
+            }
+            const d = Math.floor(s / 86400); s %= 86400;
+            const h = Math.floor(s / 3600); s %= 3600;
+            const m = Math.floor(s / 60); s %= 60;
+            this.label = (d ? d + 'd ' : '') + [h, m, s].map((n) => String(n).padStart(2, '0')).join(':');
+        },
+    }));
+
+    // Bar/doughnut chart from server data: x-data="chart('bar', labels, values, 'Votes')"
+    window.Alpine.data('chart', (type, labels, values, label = '') => ({
+        instance: null,
+        init() {
+            this.instance = new Chart(this.$refs.canvas, {
+                type,
+                data: {
+                    labels,
+                    datasets: [{
+                        label,
+                        data: values,
+                        backgroundColor: type === 'doughnut'
+                            ? ['#0055A5', '#FFD400', '#0B2545', '#60a5fa', '#f59e0b', '#94a3b8']
+                            : '#0055A5',
+                        borderRadius: type === 'bar' ? 6 : 0,
+                    }],
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: type === 'bar' && labels.length > 4 ? 'y' : 'x',
+                    plugins: { legend: { display: type === 'doughnut' } },
+                    scales: type === 'bar' ? { x: { beginAtZero: true, ticks: { precision: 0 } }, y: { beginAtZero: true, ticks: { precision: 0 } } } : {},
+                },
+            });
+        },
+        destroy() {
+            this.instance?.destroy();
+        },
+    }));
+});
